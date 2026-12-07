@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Take Your Hardware Store Online — Sell on Suppliable | Chennai</title>
-  <meta name="description" content="Own a hardware or building-materials store in Chennai? Get online orders on the Suppliable app. Free for 3 months, then zero commission with plans from ₹1,999/month. Register in 2 minutes." />
+  <meta name="description" content="Own a hardware or building-materials store in Chennai? Get online orders on the Suppliable app. Free to start: everything free for your first 3 months. Register in 2 minutes." />
   <meta name="keywords" content="sell hardware online, take hardware store online, hardware shop online chennai, list my shop online, sell building materials online, hardware dealer registration, online hardware store chennai" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://suppliable.in/sell-on-suppliable/" />
 
   <meta property="og:site_name" content="Suppliable" />
   <meta property="og:title" content="Take your hardware store online — Sell on Suppliable" />
-  <meta property="og:description" content="Get online orders on the Suppliable app. Free for 3 months, zero commission after that." />
+  <meta property="og:description" content="Get online orders on the Suppliable app. Free to start." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://suppliable.in/sell-on-suppliable/" />
   <meta property="og:image" content="https://suppliable.in/assets/og-image.png" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Take your hardware store online — Sell on Suppliable" />
-  <meta name="twitter:description" content="Get online orders on the Suppliable app. Free for 3 months, zero commission after that." />
+  <meta name="twitter:description" content="Get online orders on the Suppliable app. Free to start." />
   <meta name="twitter:image" content="https://suppliable.in/assets/og-image.png" />
   <meta name="theme-color" content="#4B22D6" />
 
@@ -39,7 +39,7 @@
       {
         "@type": "Question",
         "name": "How much does it cost?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Everything is free for the first 3 months. After that, plans start at ₹1,999 per month, with zero commission on your sales." }
+        "acceptedAnswer": { "@type": "Answer", "text": "It is free to start. Everything is included free for your first 3 months." }
       },
       {
         "@type": "Question",
@@ -131,22 +131,32 @@
     .perks4 p { margin-top: 4px; }
 
     /* Pricing */
-    .price-grid { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+    .price-grid { max-width: 380px; margin: 0 auto; }
     .price-card { position: relative; background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-6) var(--space-6); text-align: center; }
     .price-card.is-featured { border: 2px solid var(--purple); box-shadow: var(--shadow-md); }
     .price-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--orange); color: #fff; font-weight: 700; font-size: .76rem; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
-    .price-tag.alt { background: var(--purple); }
     .price { margin: var(--space-2) 0 var(--space-1); }
     .price strong { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--purple); }
     .price span { color: var(--gray-500); font-weight: 600; }
     .price-card p { color: var(--gray-600); font-weight: 600; }
 
-    /* Google Form embed */
-    .gform-card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; }
-    .gform-card iframe { display: block; width: 100%; height: 1250px; border: 0; }
-    #register .bulk-inner { align-items: start; }
-    #register .bulk-copy { position: sticky; top: 100px; }
-    @media (max-width: 760px) { #register .bulk-copy { position: static; } }
+    /* Registration form */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .field label .opt { font-weight: 500; color: var(--gray-400); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { margin: 0 !important; cursor: pointer; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { display: inline-block; padding: 8px 14px; border: 1px solid var(--gray-200); border-radius: 999px; background: var(--gray-50); font-size: .86rem; font-weight: 600; color: var(--gray-700); transition: all .15s ease; }
+    .chip:hover span { border-color: var(--gray-300); }
+    .chip input:checked + span { background: var(--purple-50); border-color: var(--purple); color: var(--purple); }
+    .chip input:checked + span::before { content: "✓ "; }
+    .chip input:focus-visible + span { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .form-fail { margin-top: var(--space-3); background: var(--red-50); border: 1px solid #FECACA; color: var(--red); font-weight: 600; font-size: .9rem; padding: 12px 14px; border-radius: var(--radius-sm); }
+    .form-fail a { text-decoration: underline; }
+    .form-done { text-align: center; padding: var(--space-12) var(--space-8); outline: none; }
+    .form-done .done-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--green-50); color: var(--green); font-size: 2rem; font-weight: 800; margin-bottom: var(--space-4); }
+    .form-done h3 { font-size: 1.5rem; margin-bottom: var(--space-2); }
+    .form-done p { color: var(--gray-600); font-size: 1.02rem; }
 
     /* FAQ */
     .faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-3); }
@@ -163,8 +173,9 @@
       .hero-phone { padding-left: 0; }
     }
     @media (max-width: 760px) {
-      .steps3, .price-grid { grid-template-columns: 1fr; row-gap: var(--space-8); }
+      .steps3 { grid-template-columns: 1fr; row-gap: var(--space-8); }
       .toast { left: -20px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
 </head>
@@ -202,8 +213,8 @@
           </div>
           <ul class="stats">
             <li><span class="stat-num">3 months</span><span class="stat-label">Free</span></li>
-            <li><span class="stat-num">0%</span><span class="stat-label">Commission</span></li>
-            <li><span class="stat-num">₹1,999</span><span class="stat-label">/ month after</span></li>
+            <li><span class="stat-num">2 min</span><span class="stat-label">To register</span></li>
+            <li><span class="stat-num">1 phone</span><span class="stat-label">Is all you need</span></li>
           </ul>
         </div>
 
@@ -293,18 +304,13 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Pricing</span>
-          <h2>Free to start. Zero commission.</h2>
+          <h2>Free to start.</h2>
         </div>
         <div class="price-grid">
           <div class="price-card is-featured">
             <span class="price-tag">First 3 months</span>
             <div class="price"><strong>₹0</strong></div>
             <p>Everything included</p>
-          </div>
-          <div class="price-card">
-            <span class="price-tag alt">After that</span>
-            <div class="price"><strong>₹1,999</strong><span> / month</span></div>
-            <p>Starting price · 0% commission</p>
           </div>
         </div>
       </div>
@@ -320,9 +326,51 @@
         </div>
 
         <div class="bulk-form-wrap">
-          <div class="gform-card">
-            <!-- Google Form "Become a Suppliable Seller" (https://forms.gle/47fpsWxuWsRxmRhb6) -->
-            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf0hrDza-yIm6HtQBtngDB7SNsmFZlBaQi67fOIxfA0DLwfiw/viewform?embedded=true" title="Register your store on Suppliable" loading="lazy">Loading…</iframe>
+          <!-- Submits to Google Form "Become a Suppliable Seller" (https://forms.gle/47fpsWxuWsRxmRhb6) -->
+          <form class="bulk-form" id="storeForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="sf-name">Your name</label>
+                <input type="text" id="sf-name" name="entry.1191719986" autocomplete="name" required />
+                <span class="error"></span>
+              </div>
+              <div class="field">
+                <label for="sf-phone">Phone</label>
+                <input type="tel" id="sf-phone" name="entry.285307258" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required />
+                <span class="error"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sf-store">Store name</label>
+              <input type="text" id="sf-store" name="entry.713719947" autocomplete="organization" required />
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="sf-area">Area</label>
+              <input type="text" id="sf-area" name="entry.494146847" placeholder="e.g. Velachery" required />
+              <span class="error"></span>
+            </div>
+            <div class="field" id="sf-materials">
+              <label>What do you sell? <span class="opt">(pick all that apply)</span></label>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Hardwares and Tools" /><span>Hardware &amp; tools</span></label>
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Paints" /><span>Paints</span></label>
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Electricals" /><span>Electricals</span></label>
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Plumbing and Sanitaryware" /><span>Plumbing &amp; sanitary</span></label>
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Cement" /><span>Cement</span></label>
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Steel" /><span>Steel</span></label>
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Bricks and Blocks" /><span>Bricks &amp; blocks</span></label>
+                <label class="chip"><input type="checkbox" name="entry.2012414650" value="Plywood and doors" /><span>Plywood &amp; doors</span></label>
+              </div>
+              <span class="error"></span>
+            </div>
+            <button type="submit" class="btn btn-orange btn-block" id="storeFormBtn">Register my store</button>
+            <p class="form-fail" id="storeFormError" role="alert" hidden>Couldn't send. Check your internet and try again, or <a href="https://wa.me/918778627926?text=Hi%2C%20I%20want%20to%20register%20my%20store%20on%20Suppliable." target="_blank" rel="noopener">WhatsApp us</a>.</p>
+          </form>
+          <div class="bulk-form form-done" id="storeFormDone" role="status" tabindex="-1" hidden>
+            <span class="done-icon">✓</span>
+            <h3>You're registered!</h3>
+            <p>Thank you. Our team will reach out to you shortly.</p>
           </div>
         </div>
       </div>
@@ -338,7 +386,7 @@
         <div class="faq">
           <details>
             <summary>How much does it cost?</summary>
-            <p>Everything is free for the first 3 months. After that, plans start at ₹1,999 per month, with zero commission on your sales.</p>
+            <p>It's free to start. Everything is included free for your first 3 months.</p>
           </details>
           <details>
             <summary>Who delivers the orders?</summary>
@@ -428,6 +476,69 @@
       targets.forEach(function (el) { io.observe(el); });
     }
 
+
+    /* Registration form → Google Form "Become a Suppliable Seller".
+       Field names are the Google Form's entry IDs; pageHistory covers its 2 pages. */
+    var form = document.getElementById('storeForm');
+    var done = document.getElementById('storeFormDone');
+    var failMsg = document.getElementById('storeFormError');
+    var btn = document.getElementById('storeFormBtn');
+    var mats = document.getElementById('sf-materials');
+    var ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSf0hrDza-yIm6HtQBtngDB7SNsmFZlBaQi67fOIxfA0DLwfiw/formResponse';
+    var inputs = form.querySelectorAll('input[required]');
+
+    function setError(field, msg) {
+      field.classList.toggle('invalid', !!msg);
+      field.querySelector('.error').textContent = msg || '';
+    }
+    function validate(input) {
+      var val = input.value.trim(), field = input.closest('.field');
+      if (!val) { setError(field, 'Required'); return false; }
+      if (input.type === 'tel' && val.replace(/\D/g, '').length < 10) { setError(field, 'Enter a 10-digit number'); return false; }
+      setError(field, ''); return true;
+    }
+    function validateMats() {
+      var ok = !!mats.querySelector('input:checked');
+      setError(mats, ok ? '' : 'Pick at least one');
+      return ok;
+    }
+    inputs.forEach(function (input) {
+      input.addEventListener('blur', function () { validate(input); });
+      input.addEventListener('input', function () { if (input.closest('.field').classList.contains('invalid')) validate(input); });
+    });
+    mats.addEventListener('change', function () { if (mats.classList.contains('invalid')) validateMats(); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      inputs.forEach(function (input) { if (!validate(input)) ok = false; });
+      if (!validateMats()) ok = false;
+      if (!ok) {
+        var first = form.querySelector('.field.invalid input');
+        if (first) first.focus();
+        return;
+      }
+
+      var body = new URLSearchParams(new FormData(form));
+      body.append('pageHistory', '0,1');
+
+      failMsg.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      fetch(ACTION, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () {
+          form.hidden = true;
+          done.hidden = false;
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          done.focus({ preventScroll: true });
+        })
+        .catch(function () {
+          failMsg.hidden = false;
+          btn.disabled = false;
+          btn.textContent = 'Register my store';
+        });
+    });
   })();
   </script>
 </body>
