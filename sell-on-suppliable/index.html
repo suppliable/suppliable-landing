@@ -141,14 +141,12 @@
     .price span { color: var(--gray-500); font-weight: 600; }
     .price-card p { color: var(--gray-600); font-weight: 600; }
 
-    /* Form */
-    .field select {
-      width: 100%; font: inherit; padding: 11px 14px; color: var(--ink);
-      border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--gray-50);
-    }
-    .field select:focus { outline: none; border-color: var(--purple); background: #fff; box-shadow: 0 0 0 3px rgba(75,34,214,.12); }
-    .field.invalid select { border-color: var(--red); background: var(--red-50); }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    /* Google Form embed */
+    .gform-card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .gform-card iframe { display: block; width: 100%; height: 1250px; border: 0; }
+    #register .bulk-inner { align-items: start; }
+    #register .bulk-copy { position: sticky; top: 100px; }
+    @media (max-width: 760px) { #register .bulk-copy { position: static; } }
 
     /* FAQ */
     .faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-3); }
@@ -166,7 +164,6 @@
     }
     @media (max-width: 760px) {
       .steps3, .price-grid { grid-template-columns: 1fr; row-gap: var(--space-8); }
-      .field-row { grid-template-columns: 1fr; gap: 0; }
       .toast { left: -20px; }
     }
   </style>
@@ -319,53 +316,14 @@
         <div class="bulk-copy">
           <span class="eyebrow eyebrow-light">Register your store</span>
           <h2>Start free today.</h2>
-          <p class="bulk-sub">Fill this in and our team will call you.</p>
+          <p class="bulk-sub">Fill in the form and our team will reach out to you shortly.</p>
         </div>
 
         <div class="bulk-form-wrap">
-          <form class="bulk-form" id="storeForm" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="sf-owner">Your name</label>
-                <input type="text" id="sf-owner" name="owner" autocomplete="name" required />
-                <span class="error"></span>
-              </div>
-              <div class="field">
-                <label for="sf-phone">Phone</label>
-                <input type="tel" id="sf-phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required />
-                <span class="error"></span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="sf-store">Store name</label>
-              <input type="text" id="sf-store" name="store" autocomplete="organization" required />
-              <span class="error"></span>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="sf-area">Area</label>
-                <input type="text" id="sf-area" name="area" placeholder="e.g. Velachery" required />
-                <span class="error"></span>
-              </div>
-              <div class="field">
-                <label for="sf-type">Store type</label>
-                <select id="sf-type" name="type" required>
-                  <option value="">Select…</option>
-                  <option>Hardware &amp; tools</option>
-                  <option>Paints</option>
-                  <option>Plumbing &amp; sanitaryware</option>
-                  <option>Electricals</option>
-                  <option>Tiles</option>
-                  <option>Cement, steel &amp; blocks</option>
-                  <option>Multi-category</option>
-                  <option>Other</option>
-                </select>
-                <span class="error"></span>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-orange btn-block">Register my store</button>
-            <p class="form-success" id="storeFormSuccess" hidden>✅ Opening WhatsApp. Tap <strong>Send</strong> to submit.</p>
-          </form>
+          <div class="gform-card">
+            <!-- Google Form "Become a Suppliable Seller" (https://forms.gle/47fpsWxuWsRxmRhb6) -->
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf0hrDza-yIm6HtQBtngDB7SNsmFZlBaQi67fOIxfA0DLwfiw/viewform?embedded=true" title="Register your store on Suppliable" loading="lazy">Loading…</iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -470,51 +428,6 @@
       targets.forEach(function (el) { io.observe(el); });
     }
 
-    /* Registration form → WhatsApp */
-    var form = document.getElementById('storeForm');
-    var success = document.getElementById('storeFormSuccess');
-    var fields = form.querySelectorAll('[required]');
-
-    function setError(input, msg) {
-      var field = input.closest('.field');
-      field.classList.toggle('invalid', !!msg);
-      field.querySelector('.error').textContent = msg || '';
-    }
-    function validate(input) {
-      var val = input.value.trim();
-      if (!val) { setError(input, 'Required'); return false; }
-      if (input.id === 'sf-phone' && val.replace(/\D/g, '').length < 10) { setError(input, 'Enter a 10-digit number'); return false; }
-      setError(input, ''); return true;
-    }
-    fields.forEach(function (input) {
-      input.addEventListener('blur', function () { validate(input); });
-      input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', function () {
-        if (input.closest('.field').classList.contains('invalid')) validate(input);
-      });
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = true;
-      fields.forEach(function (input) { if (!validate(input)) ok = false; });
-      if (!ok) { form.querySelector('.field.invalid input, .field.invalid select').focus(); return; }
-
-      var msg = [
-        'Store registration from suppliable.in/sell-on-suppliable',
-        '',
-        'Name: ' + form.owner.value.trim(),
-        'Phone: ' + form.phone.value.trim(),
-        'Store: ' + form.store.value.trim(),
-        'Area: ' + form.area.value.trim(),
-        'Store type: ' + form.type.value
-      ].join('\n');
-
-      success.hidden = false;
-      form.reset();
-      setTimeout(function () {
-        window.location.href = 'https://wa.me/918778627926?text=' + encodeURIComponent(msg);
-      }, 600);
-    });
   })();
   </script>
 </body>
